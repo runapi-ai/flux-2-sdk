@@ -21,7 +21,7 @@ RSpec.describe RunApi::Flux2::Resources::TextToImage do
       end
 
       it "accepts flux-2-flex-text-to-image model" do
-        params = {model: "flux-2-flex-text-to-image", prompt: "a dog", aspect_ratio: "16:9", enable_safety_checker: true}
+        params = {model: "flux-2-flex-text-to-image", prompt: "a dog", aspect_ratio: "16:9"}
         expect(http).to receive(:request).with(:post, endpoint, body: params)
           .and_return("id" => "task-2")
 
@@ -45,7 +45,7 @@ RSpec.describe RunApi::Flux2::Resources::TextToImage do
     end
 
     it "passes valid optional params without error" do
-      params = {model: "flux-2-pro-text-to-image", prompt: "test", aspect_ratio: "3:2", output_resolution: "2k", enable_safety_checker: false}
+      params = {model: "flux-2-pro-text-to-image", prompt: "test", aspect_ratio: "3:2", output_resolution: "2k"}
       expect(http).to receive(:request).with(:post, endpoint, body: params).and_return("id" => "t1")
 
       text_to_image.create(**params)

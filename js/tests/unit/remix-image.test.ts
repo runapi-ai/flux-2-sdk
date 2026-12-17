@@ -105,7 +105,6 @@ describe('RemixImage', () => {
         source_image_urls: ['https://cdn.runapi.ai/public/samples/photo.jpg'],
         callback_url: 'https://your-domain.com/api/callback',
         output_resolution: '1k',
-        enable_safety_checker: false,
         aspect_ratio: '9:16',
       });
 
@@ -119,7 +118,6 @@ describe('RemixImage', () => {
             source_image_urls: ['https://cdn.runapi.ai/public/samples/photo.jpg'],
             callback_url: 'https://your-domain.com/api/callback',
             output_resolution: '1k',
-            enable_safety_checker: false,
             aspect_ratio: '9:16',
           },
         }

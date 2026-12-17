@@ -73,7 +73,6 @@ describe('TextToImage', () => {
         prompt: 'Test image',
         callback_url: 'https://your-domain.com/api/callback',
         output_resolution: '2k',
-        enable_safety_checker: true,
         aspect_ratio: '3:2',
       });
 
@@ -86,7 +85,6 @@ describe('TextToImage', () => {
             prompt: 'Test image',
             callback_url: 'https://your-domain.com/api/callback',
             output_resolution: '2k',
-            enable_safety_checker: true,
             aspect_ratio: '3:2',
           },
         }

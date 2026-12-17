@@ -30,8 +30,6 @@ export interface ProFlexGenerationT2IParams {
   callback_url?: string;
   /** Default: 1k. */
   output_resolution?: OutputResolution;
-  /** Content safety check toggle. */
-  enable_safety_checker?: boolean;
   /** Default: 1:1. */
   aspect_ratio?: AspectRatio;
 }
@@ -68,8 +66,6 @@ export interface ProFlexRemixImageParams {
   callback_url?: string;
   /** Default: 1k. */
   output_resolution?: OutputResolution;
-  /** Content safety check toggle. */
-  enable_safety_checker?: boolean;
   /** 'auto' preserves the source image aspect ratio. */
   aspect_ratio?: RemixAspectRatio;
 }

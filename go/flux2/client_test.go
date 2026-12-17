@@ -28,12 +28,10 @@ func TestTextToImageCreate(t *testing.T) {
 	stub := &stubHTTPClient{
 		response: json.RawMessage(`{"id":"task_123","status":"processing"}`)}
 	client := NewClientWithHTTP(stub)
-	enableSafetyChecker := true
 	resp, err := client.TextToImage.Create(context.Background(), TextToImageParams{
-		Prompt:              "a beautiful landscape",
-		Model:               "flux-2-pro-text-to-image",
-		OutputResolution:    "2k",
-		EnableSafetyChecker: &enableSafetyChecker})
+		Prompt:           "a beautiful landscape",
+		Model:            "flux-2-pro-text-to-image",
+		OutputResolution: "2k"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,9 +50,6 @@ func TestTextToImageCreate(t *testing.T) {
 	}
 	if _, ok := body["resolution"]; ok {
 		t.Fatalf("unexpected provider resolution key: %v", body["resolution"])
-	}
-	if body["enable_safety_checker"] != true {
-		t.Fatalf("unexpected enable_safety_checker: %v", body["enable_safety_checker"])
 	}
 	if resp.ID != "task_123" {
 		t.Fatalf("unexpected task ID: %v", resp.ID)
